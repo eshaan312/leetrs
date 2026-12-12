@@ -11,6 +11,7 @@ pub enum Language {
     Pandas,
     Mysql,
     Postgres,
+    Cpp,
 }
 
 impl From<&String> for Language {
@@ -21,6 +22,7 @@ impl From<&String> for Language {
             "pythondata" => Self::Pandas,
             "mysql" => Self::Mysql,
             "postgresql" => Self::Postgres,
+            "cpp" => Self::Cpp,
             _ => Self::Mysql,
         }
     }
@@ -34,6 +36,7 @@ impl From<String> for Language {
             "pythondata" => Self::Pandas,
             "mysql" => Self::Mysql,
             "postgresql" => Self::Postgres,
+            "cpp" => Self::Cpp,
             _ => Self::Mysql,
         }
     }
@@ -48,6 +51,7 @@ impl Language {
             Language::Mysql => "mysql",
             Language::Pandas => "pythondata",
             Language::Postgres => "postgresql",
+            Language::Cpp=> "cpp",
         }
     }
 
@@ -57,6 +61,7 @@ impl Language {
             "py" => Language::Python,
             "rs" => Language::Rust,
             "sql" => Language::Mysql,
+            "cpp" => Language::Cpp,
             _ => Language::Mysql,
         }
     }
@@ -66,6 +71,7 @@ impl Language {
         match self {
             Language::Python | Language::Pandas => "py",
             Language::Rust => "rs",
+            Language::Cpp => "cpp",
             Language::Mysql | Language::Postgres => "sql",
         }
     }
@@ -78,6 +84,7 @@ impl Language {
         match self {
             Language::Python | Language::Pandas | Language::Mysql => "#",
             Language::Rust => "//",
+            Language::Cpp => "//",
             Language::Postgres => "--",
         }
     }
