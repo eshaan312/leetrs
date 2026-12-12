@@ -80,6 +80,7 @@ mod tests {
             (Language::Pandas, "pythondata", "py", "#"),
             (Language::Mysql, "mysql", "sql", "#"),
             (Language::Postgres, "postgresql", "sql", "--"),
+            (Language::Cpp, "cpp", "cpp", "//"),
         ];
 
         for (lang, slug, ext, prefix) in cases {
